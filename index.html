@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Registration</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: url("https://images.unsplash.com/photo-1521791136064-7986c2920216") no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 40px;
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 20px;
+      border-radius: 12px;
+      width: 360px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      backdrop-filter: blur(6px);
+      animation: fadeIn 1s ease-in-out;
+      box-sizing: border-box;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 18px;
+      font-size: 20px;
+      color: #2c3e50;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #34495e;
+    }
+
+    input[type="text"], 
+    input[type="email"], 
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+    }
+
+    input:focus, select:focus {
+      border-color: #3498db;
+      outline: none;
+      box-shadow: 0 0 6px rgba(52,152,219,0.5);
+    }
+
+    .error {
+      color: #e74c3c;
+      font-size: 12px;
+      margin: -8px 0 10px 0;
+    }
+
+    .radio-group, .checkbox-group {
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    .radio-group input, .checkbox-group input {
+      margin-right: 5px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #3498db, #2ecc71);
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 15px;
+      font-weight: bold;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #2ecc71, #3498db);
+      transform: scale(1.04);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hide pages by default */
+    #biodataForm { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <form id="loginForm" novalidate>
+    <h2>Login</h2>
+
+    <label>Email ID</label>
+    <input type="email" id="loginEmail" />
+    <div class="error" id="loginEmailError"></div>
+
+    <label>Password</label>
+    <input type="password" id="loginPassword" />
+    <div class="error" id="loginPasswordError"></div>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <!-- EVENT REGISTRATION PAGE -->
+  <form id="biodataForm" novalidate>
+    <h2>Event Registration</h2>
+
+    <label>Full Name</label>
+    <input type="text" id="fullname" />
+    <div class="error" id="fullnameError"></div>
+
+    <label>Phone Number</label>
+    <input type="text" id="phone" />
+    <div class="error" id="phoneError"></div>
+
+    <!-- NEW FIELD: Department -->
+    <label>Department</label>
+    <select id="department">
+      <option value="">-- Select Department --</option>
+      <option value="CSE">CSE</option>
+      <option value="IT">IT</option>
+      <option value="ECE">ECE</option>
+      <option value="EEE">EEE</option>
+      <option value="MECH">MECH</option>
+      <option value="CIVIL">CIVIL</option>
+      <option value="AI&DS">AI & DS</option>
+    </select>
+    <div class="error" id="departmentError"></div>
+
+    <!-- NEW FIELD: Year of Study -->
+    <label>Year of Study</label>
+    <select id="year">
+      <option value="">-- Select Year --</option>
+      <option value="1st Year">1st Year</option>
+      <option value="2nd Year">2nd Year</option>
+      <option value="3rd Year">3rd Year</option>
+      <option value="Final Year">Final Year</option>
+    </select>
+    <div class="error" id="yearError"></div>
+
+    <div class="radio-group">
+      <label>Gender</label>
+      <input type="radio" name="gender" value="Male"> Male
+      <input type="radio" name="gender" value="Female"> Female
+      <input type="radio" name="gender" value="Other"> Other
+    </div>
+    <div class="error" id="genderError"></div>
+
+    <!-- EVENTS CHECKBOX -->
+    <div class="checkbox-group">
+      <label>Select Events</label><br>
+      <input type="checkbox" name="events" value="Hackathon"> Hackathon <br>
+      <input type="checkbox" name="events" value="Paper Presentation"> Paper Presentation <br>
+      <input type="checkbox" name="events" value="Coding Contest"> Coding Contest <br>
+      <input type="checkbox" name="events" value="Debugging"> Debugging <br>
+      <input type="checkbox" name="events" value="Web Development"> Web Development <br>
+      <input type="checkbox" name="events" value="AI/ML Challenge"> AI/ML Challenge <br>
+    </div>
+    <div class="error" id="eventsError"></div>
+
+    <div class="checkbox-group">
+      <input type="checkbox" id="terms"> I accept the Terms and Conditions
+    </div>
+    <div class="error" id="termsError"></div>
+
+    <button type="button" id="backBtn">⬅ Back</button>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    // LOGIN VALIDATION
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@kpriet\.ac\.in$/;
+      const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+
+      if (!emailRegex.test(email)) {
+        valid = false;
+        document.getElementById("loginEmailError").innerText = "Enter a valid KPRIET email.";
+      } else {
+        document.getElementById("loginEmailError").innerText = "";
+      }
+
+      if (!passRegex.test(password)) {
+        valid = false;
+        document.getElementById("loginPasswordError").innerText = "Password must be 8+ chars, include uppercase, lowercase, digit, and special char.";
+      } else {
+        document.getElementById("loginPasswordError").innerText = "";
+      }
+
+      if (valid) {
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("biodataForm").style.display = "block";
+      }
+    });
+
+    // BACK BUTTON → Return to login
+    document.getElementById("backBtn").addEventListener("click", function() {
+      document.getElementById("biodataForm").style.display = "none";
+      document.getElementById("loginForm").style.display = "block";
+    });
+
+    // BIODATA VALIDATION
+    document.getElementById("biodataForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let isValid = true;
+
+      // Full Name
+      const fullname = document.getElementById("fullname").value.trim();
+      const nameRegex = /^[A-Za-z ]{4,}$/;
+      if (!nameRegex.test(fullname)) {
+        isValid = false;
+        document.getElementById("fullnameError").innerText = "Name must be at least 4 letters.";
+      } else {
+        document.getElementById("fullnameError").innerText = "";
+      }
+
+      // Phone
+      const phone = document.getElementById("phone").value.trim();
+      const phoneRegex = /^(\+91-)?[6-9]\d{9}$/;
+      if (!phoneRegex.test(phone)) {
+        isValid = false;
+        document.getElementById("phoneError").innerText = "Enter a valid phone number.";
+      } else {
+        document.getElementById("phoneError").innerText = "";
+      }
+
+      // Department
+      const department = document.getElementById("department").value;
+      if (!department) {
+        isValid = false;
+        document.getElementById("departmentError").innerText = "Select your department.";
+      } else {
+        document.getElementById("departmentError").innerText = "";
+      }
+
+      // Year of Study
+      const year = document.getElementById("year").value;
+      if (!year) {
+        isValid = false;
+        document.getElementById("yearError").innerText = "Select your year of study.";
+      } else {
+        document.getElementById("yearError").innerText = "";
+      }
+
+      // Gender
+      const gender = document.querySelector('input[name="gender"]:checked');
+      if (!gender) {
+        isValid = false;
+        document.getElementById("genderError").innerText = "Select gender.";
+      } else {
+        document.getElementById("genderError").innerText = "";
+      }
+
+      // Events
+      const events = document.querySelectorAll('input[name="events"]:checked');
+      if (events.length === 0) {
+        isValid = false;
+        document.getElementById("eventsError").innerText = "Select at least one event.";
+      } else {
+        document.getElementById("eventsError").innerText = "";
+      }
+
+      // Terms
+      const terms = document.getElementById("terms").checked;
+      if (!terms) {
+        isValid = false;
+        document.getElementById("termsError").innerText = "Accept Terms.";
+      } else {
+        document.getElementById("termsError").innerText = "";
+      }
+
+      if (isValid) {
+        alert("🎉 Registration Complete! You have successfully registered.");
+        this.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
